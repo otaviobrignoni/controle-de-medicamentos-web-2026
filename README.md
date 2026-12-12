@@ -26,26 +26,31 @@
 
 ## Persistência de Dados
 
-Os dados são armazenados em arquivo JSON no caminho:
+Os dados são armazenados em um banco de dados SQL Server.
 
-`%LocalAppData%/ControleDeMedicamentosWeb/dados.json`
+A aplicação utiliza a connection string `ControleDeMedicamentosWeb`, configurada em `ControleDeMedicamentos.WebApp/appsettings.Development.json`.
+
+O projeto de banco de dados está localizado em `ControleDeMedicamentosWeb.Database`.
 
 ## Como Executar
 
 ### Pré-requisitos
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0)
+- SQL Server ou SQL Server LocalDB
 
 ### Passos
 
 1. Abra a pasta do repositório.
-2. Restaure e compile (opcional):
+2. Crie o banco de dados utilizando o projeto `ControleDeMedicamentosWeb.Database`.
+3. Configure a connection string.
+4. Restaure e compile a solução:
 
 ```bash
 dotnet build ControleDeMedicamentos.slnx
 ```
 
-3. Execute a aplicação:
+5. Execute a aplicação:
 
 ```bash
 dotnet run --project ControleDeMedicamentos.WebApp
